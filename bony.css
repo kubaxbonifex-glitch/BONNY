@@ -1,0 +1,16 @@
+*body{
+    background: cover;
+    color: blue;
+    padding: 0;
+    margin: o;
+
+
+}
+.hero{
+    background-color: gray;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-weight: bold;
+    border: 5px solid brown;
+    border-radius: 20px;
+    box-shadow: inset;
+}
