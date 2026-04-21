@@ -3,86 +3,446 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WaterConnect - SDG 6</title>
+    <title>ShopHub - Modern E-Commerce</title>
     <link rel="stylesheet" href="bony.css">
 </head>
 <body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">🛍️ ShopHub</div>
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </div>
+        </div>
+    </header>
 
-<!-- HEADER -->
-<header>
-    <h1>💧 WaterConnect</h1>
-    <p>Find Clean Water | Report Issues | Save Lives</p>
-</header>
-
-<!-- NAVIGATION -->
-<nav>
-    <a href="#">Home</a>
-    <a href="#map">Water Map</a>
-    <a href="#report">Report Issue</a>
-    <a href="#education">Education</a>
-</nav>
-
-<!-- HERO SECTION -->
-<section class="hero">
-    <h2>Access to Clean Water for Everyone</h2>
-    <p>Helping communities find and maintain safe water sources.</p>
-    <button onclick="alert('Map feature coming soon!')">View Map</button>
-</section>
-
-<!-- STATS -->
-<section class="stats">
-    <div class="card">
-        <h3>45</h3>
-        <p>Working Sources</p>
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <span class="close" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
     </div>
-    <div class="card">
-        <h3>12</h3>
-        <p>Broken Sources</p>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to ShopHub</h1>
+            <p>Discover Amazing Products at Great Prices</p>
+            <button class="hero-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                Shop Now
+            </button>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>Featured Products</h2>
+            
+            <!-- SEARCH AND FILTER -->
+            <div class="search-filter">
+                <input type="text" id="search-box" placeholder="Search products..." onkeyup="filterProducts()">
+                <select id="category-filter" onchange="filterProducts()">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home">Home & Garden</option>
+                    <option value="Sports">Sports</option>
+                </select>
+            </div>
+
+            <!-- PRODUCTS GRID -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About ShopHub</h2>
+            <p>We provide a wide range of quality products at competitive prices. Our mission is to make online shopping easy, fast, and enjoyable for everyone.</p>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🚚 Free Shipping</h3>
+                    <p>On orders over $50</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💳 Secure Payment</h3>
+                    <p>100% secure transactions</p>
+                </div>
+                <div class="feature-card">
+                    <h3>↩️ Easy Returns</h3>
+                    <p>30-day return policy</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⭐ Quality Guarantee</h3>
+                    <p>Authentic products only</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <form class="contact-form" onsubmit="submitContact(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ShopHub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a> | 
+                <a href="#terms">Terms of Service</a> | 
+                <a href="#shipping">Shipping Info</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="">
+                <div class="modal-details">
+                    <h2 id="modal-name"></h2>
+                    <p id="modal-description"></p>
+                    <div class="price-rating">
+                        <span class="price">$<span id="modal-price"></span></span>
+                        <span class="rating">⭐ <span id="modal-rating"></span>/5</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="modal-quantity" value="1" min="1">
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCartFromModal()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="card">
-        <h3>8</h3>
-        <p>Reported Today</p>
-    </div>
-</section>
 
-<!-- MAP SECTION -->
-<section id="map">
-    <h2>📍 Water Map</h2>
-    <p>Interactive map will show nearby water points.</p>
-    <div class="map-placeholder">Map Coming Soon</div>
-</section>
+    <script>
+        // Sample Products Database
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                category: "Electronics",
+                price: 79.99,
+                image: "https://via.placeholder.com/250?text=Wireless+Headphones",
+                description: "High-quality wireless headphones with noise cancellation and 30-hour battery life.",
+                rating: 4.5
+            },
+            {
+                id: 2,
+                name: "Smart Watch",
+                category: "Electronics",
+                price: 199.99,
+                image: "https://via.placeholder.com/250?text=Smart+Watch",
+                description: "Feature-rich smartwatch with fitness tracking and heart rate monitor.",
+                rating: 4.3
+            },
+            {
+                id: 3,
+                name: "Premium T-Shirt",
+                category: "Fashion",
+                price: 29.99,
+                image: "https://via.placeholder.com/250?text=T-Shirt",
+                description: "Comfortable cotton t-shirt in various colors. Perfect for everyday wear.",
+                rating: 4.2
+            },
+            {
+                id: 4,
+                name: "Classic Jeans",
+                category: "Fashion",
+                price: 59.99,
+                image: "https://via.placeholder.com/250?text=Jeans",
+                description: "Durable and stylish jeans with perfect fit. Available in multiple sizes.",
+                rating: 4.4
+            },
+            {
+                id: 5,
+                name: "Plant Pot Set",
+                category: "Home",
+                price: 34.99,
+                image: "https://via.placeholder.com/250?text=Plant+Pot",
+                description: "Set of 3 decorative plant pots for your indoor garden.",
+                rating: 4.1
+            },
+            {
+                id: 6,
+                name: "LED Desk Lamp",
+                category: "Home",
+                price: 45.99,
+                image: "https://via.placeholder.com/250?text=Desk+Lamp",
+                description: "Adjustable LED lamp with USB charging port and touch control.",
+                rating: 4.6
+            },
+            {
+                id: 7,
+                name: "Yoga Mat",
+                category: "Sports",
+                price: 35.99,
+                image: "https://via.placeholder.com/250?text=Yoga+Mat",
+                description: "Non-slip yoga mat with carrying strap. Perfect for workouts.",
+                rating: 4.3
+            },
+            {
+                id: 8,
+                name: "Dumbbell Set",
+                category: "Sports",
+                price: 89.99,
+                image: "https://via.placeholder.com/250?text=Dumbbell+Set",
+                description: "Adjustable dumbbell set (5-25 lbs) with stand.",
+                rating: 4.5
+            }
+        ];
 
-<!-- REPORT SECTION -->
-<section id="report">
-    <h2>🚨 Report Water Issue</h2>
-    <form>
-        <input type="text" placeholder="Your Location" required>
-        <select required>
-            <option value="">Select Issue</option>
-            <option>Broken Pump</option>
-            <option>Dirty Water</option>
-            <option>No Water</option>
-        </select>
-        <textarea placeholder="Describe the problem"></textarea>
-        <button type="submit">Submit Report</button>
-    </form>
-</section>
+        let cart = [];
+        let currentProductId = null;
 
-<!-- EDUCATION -->
-<section id="education">
-    <h2>📚 Hygiene Tips</h2>
-    <ul>
-        <li>Wash hands regularly</li>
-        <li>Boil water before drinking</li>
-        <li>Store water in clean containers</li>
-        <li>Use proper sanitation facilities</li>
-    </ul>
-</section>
+        // Initialize
+        function init() {
+            displayProducts(products);
+            loadCartFromStorage();
+        }
 
-<!-- FOOTER -->
-<footer>
-    <p>© 2026 WaterConnect | SDG 6 Project</p>
-</footer>
+        // Display Products
+        function displayProducts(productsToShow) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            if (productsToShow.length === 0) {
+                grid.innerHTML = '<p class="no-products">No products found.</p>';
+                return;
+            }
 
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" onclick="openModal(${product.id})">
+                    <h3>${product.name}</h3>
+                    <p class="category">${product.category}</p>
+                    <div class="product-footer">
+                        <span class="price">$${product.price}</span>
+                        <span class="rating">⭐ ${product.rating}/5</span>
+                    </div>
+                    <button class="quick-add" onclick="quickAddToCart(${product.id})">Quick Add</button>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        // Filter Products
+        function filterProducts() {
+            const searchValue = document.getElementById('search-box').value.toLowerCase();
+            const categoryValue = document.getElementById('category-filter').value;
+
+            const filtered = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchValue) || 
+                                    product.description.toLowerCase().includes(searchValue);
+                const matchesCategory = categoryValue === '' || product.category === categoryValue;
+                return matchesSearch && matchesCategory;
+            });
+
+            displayProducts(filtered);
+        }
+
+        // Modal Functions
+        function openModal(productId) {
+            currentProductId = productId;
+            const product = products.find(p => p.id === productId);
+            
+            document.getElementById('modal-image').src = product.image;
+            document.getElementById('modal-name').textContent = product.name;
+            document.getElementById('modal-description').textContent = product.description;
+            document.getElementById('modal-price').textContent = product.price;
+            document.getElementById('modal-rating').textContent = product.rating;
+            document.getElementById('modal-quantity').value = 1;
+            
+            document.getElementById('product-modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        // Cart Functions
+        function quickAddToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            addItemToCart(product, 1);
+        }
+
+        function addToCartFromModal() {
+            const product = products.find(p => p.id === currentProductId);
+            const quantity = parseInt(document.getElementById('modal-quantity').value);
+            addItemToCart(product, quantity);
+            closeModal();
+        }
+
+        function addItemToCart(product, quantity) {
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: quantity
+                });
+            }
+            
+            updateCart();
+            saveCartToStorage();
+            alert(`${product.name} added to cart!`);
+        }
+
+        function updateCart() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartCountSpan = document.getElementById('cart-count');
+            const cartTotalSpan = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                cartCountSpan.textContent = '0';
+                cartTotalSpan.textContent = '0.00';
+                return;
+            }
+
+            let totalPrice = 0;
+            let totalItems = 0;
+            let html = '';
+
+            cart.forEach(item => {
+                const itemTotal = (item.price * item.quantity).toFixed(2);
+                totalPrice += item.price * item.quantity;
+                totalItems += item.quantity;
+
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price} x ${item.quantity}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <button onclick="removeFromCart(${item.id})">Remove</button>
+                            <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+            cartCountSpan.textContent = totalItems;
+            cartTotalSpan.textContent = totalPrice.toFixed(2);
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(c => c.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                    saveCartToStorage();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            saveCartToStorage();
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                updateCart();
+                saveCartToStorage();
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Order Summary:\n\nItems: ${cart.length}\nTotal: $${total.toFixed(2)}\n\nThank you for your purchase!\n\n(This is a demo. In a real store, this would process payment.)`);
+            
+            cart = [];
+            updateCart();
+            saveCartToStorage();
+            toggleCart();
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            alert('Thank you for contacting us! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        // Storage Functions
+        function saveCartToStorage() {
+            localStorage.setItem('shophub-cart', JSON.stringify(cart));
+        }
+
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem('shophub-cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCart();
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('product-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', init);
+    </script>
 </body>
 </html>
